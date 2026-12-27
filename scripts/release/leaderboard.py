@@ -274,7 +274,9 @@ def readme_section(data: dict[str, Any]) -> str:
             for r in by_headline(main + twinless)
         ),
         "",
-        "Intervals overlap, so neighbouring rows are not a strict order. This score is the "
+        "Intervals overlap, so neighbouring rows are not a strict order. An interval of 0% to 0% "
+        "means no scenario was fully right; the bootstrap cannot widen it, so do not read it as "
+        "certainty. This score is the "
         "simplest summary to quote. The paper's confirmatory result is the null test below, "
         "and the paper uses this score as supporting evidence.",
         "",

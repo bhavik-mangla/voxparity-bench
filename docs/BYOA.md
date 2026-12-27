@@ -35,8 +35,7 @@ and `voxparity compare` like any other run. For the headline score:
 voxparity report runs/<run-id> --items items/pilot/t4
 ```
 
- Re-running with the same `--run-id`
-resumes.
+Re-running with the same `--run-id` resumes.
 
 ## The contract
 
