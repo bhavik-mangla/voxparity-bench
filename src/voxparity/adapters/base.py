@@ -59,9 +59,11 @@ class SessionContext:
     history: list[TurnResult] = field(default_factory=list)
     text_input: str | None = None  # set for the transcript-only twin (audio_path is then None)
     audio_path: str | None = None  # set for audio runs
-    # Which cell this turn belongs to. Ordinary drivers ignore both; replay
-    # drivers (cascade-replay) key cached evidence on them. ``variant_id`` is
-    # None on the text twin and ``<variant>__followup`` on a ladder's 2nd turn.
+    # Which cell this turn belongs to. ``item`` holds the gold actions, so the
+    # runner sets both only for drivers with ``needs_cell_identity`` (built-in
+    # replay and cue-note drivers, which key cached evidence on them); every
+    # other driver sees None. ``variant_id`` is None on the text twin and
+    # ``<variant>__followup`` on a ladder's 2nd turn.
     item: Any = None
     variant_id: str | None = None
 
@@ -70,6 +72,9 @@ class SessionDriver(ABC):
     """One model-under-test. Implementations live in adapters/<provider>.py (M3)."""
 
     name: str
+    # True only for built-in drivers that must know which cell they answer.
+    # The item carries the gold: bring-your-own drivers are refused if they set it.
+    needs_cell_identity: bool = False
 
     @property
     @abstractmethod
