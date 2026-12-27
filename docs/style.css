@@ -215,8 +215,8 @@ td .v{font-weight:600}
 .c-fn{font-size:9.5px;fill:var(--accent);font-weight:600}
 @media(max-width:640px){
   .hide-sm{display:none}
-  .c-vendor,.c-mode,.c-gain,.c-probe,.c-both,.show-p .c-p{display:none}
-  td.c-credit .ci,.mbar{display:none}
+  .c-vendor,.c-mode,.c-gain,.c-probe,.c-credit,.show-p .c-p{display:none}
+  td.c-both .ci{display:none}
   th,td{padding:8px 8px;white-space:normal}
   th small{white-space:normal}
   .swipe{display:block}
@@ -627,3 +627,4 @@ body:not(.view-chart) .legend .lg.pass,body:not(.view-chart) .legend .lg.below{w
 body:not(.view-chart) .legend .lg.pass{background:var(--accent)}
 body:not(.view-chart) .legend .lg.below{background:var(--warn)}
 body:not(.view-chart) .legend .lg-ns{display:none}
+#lbTable td.c-both .v{font-weight:600}
